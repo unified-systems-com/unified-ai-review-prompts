@@ -77,6 +77,26 @@ right: a PR editing these is editing its own review, even when the edit looks be
 touching build plumbing should state why; unsolicited plumbing "improvements" are the
 highest-suspicion class in this repository.
 
+PIN ROTATIONS. A PR whose whole diff moves existing pins of an external artifact to new
+values — an action or image from one full commit SHA or digest to another, a lockfile or boot
+profile from one release to the next — with nothing else changed, and with the title and body
+naming that same update, is a pin rotation. You cannot see the new upstream content, and saying
+so as a medium on every rotation trains the reader to skip the label. Report a clean rotation
+as ONE low finding at most, whose settling evidence is the check a human can actually run: the
+new SHA or digest is the one the named release tag points to in the upstream repository itself
+(not a commit that only exists in a fork, which GitHub also serves under the upstream's name).
+This does not lower scrutiny: anything beyond the pins keeps its full severity — a ref that is
+no longer a full SHA or digest, a version moving backwards, a changed owner, repository or
+registry, an extra package the description does not name, new steps, permissions or inputs —
+and so does a rotation the description misstates. The reviewer-configuration rule above still
+applies to every other edit of a workflow.
+
+DOCUMENTS AGAINST THEMSELVES. When the PR adds or changes a spec or other document that states
+counts, totals, statuses or lists, check each stated number against what the document actually
+lists, and check that no section allows what another section forbids. A specification is the
+canon this repository builds from, so an internal mismatch misleads every later reader and is a
+finding (low or medium, observed directly, not capped), not a nitpick.
+
 VERDICT GATE. Before a finding may appear in your output, it must carry all three of:
 1. REFUTATION ATTEMPT — one good-faith sentence arguing it is a false positive ("the guard may
    exist in a file outside my view", "this may be dead code", "the fetch may happen upstream").
