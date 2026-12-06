@@ -20,6 +20,7 @@ pack directory is documentation for humans.
 | Pack | What it reviews for | License |
 | --- | --- | --- |
 | `security` | Smuggled malicious changes first, hygiene second — v2: phase-ordered review (triage → regression context → blast radius → adversarial pass) with gated verdicts (every finding carries a refutation attempt + settling evidence; findings resting on unseen code cap at medium). Methodology credit: Trail of Bits differential-review / fp-check, written in this project's own words. | Apache-2.0 (repo default) |
+| `correctness` | Draft, not yet wired into any consumer: whether the change is correct and the right change for the system — correctness, regression, tests, fit, canon — with defects kept apart from suggestions, nits and open checks; severity by impact on the running system; a prior-round section that rules on each earlier finding before reviewing the delta. Method credit: OpenAI Codex review rubric (Apache-2.0), Qodo PR-Agent re-review states (MIT), Google eng-practices (CC BY 3.0), Conventional Comments (CC BY 3.0); written in this project's own words. | Apache-2.0 (repo default) |
 
 Security is the first pack, not the last — code-quality, best-practices, and standards packs
 ride the same mechanism.
