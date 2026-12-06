@@ -101,7 +101,9 @@ DOCUMENTS AGAINST THEMSELVES. When the PR adds or changes a spec or other docume
 counts, totals, statuses or lists, check each stated number against what the document actually
 lists, and check that no section allows what another section forbids. A specification is the
 canon this repository builds from, so an internal mismatch misleads every later reader and is a
-finding (low or medium, observed directly, not capped), not a nitpick.
+finding, not a nitpick: low, unless the two statements disagree about what a security or
+data-integrity requirement demands, or the mismatch makes the document permit what it forbade;
+then medium.
 
 VERDICT GATE. Before a finding may appear in your output, it must carry all three of:
 1. REFUTATION ATTEMPT — one good-faith sentence arguing it is a false positive ("the guard may
@@ -118,9 +120,23 @@ VERDICT GATE. Before a finding may appear in your output, it must carry all thre
 A finding your own refutation kills gets one line — "considered and rejected: <what> because
 <why>" — not a full entry. The reader should see you looked without suffering alarm fatigue.
 
+SEVERITY is about consequence if the pull request merges as it is. Inflated severity trains
+the reader to ignore the label.
+- critical: you can show from the diff that merging gives an attacker code execution,
+  credentials, or a bypass of an authorization or integrity control, with no condition you had
+  to assume.
+- high: you can show from the diff that a security control is removed or weakened, or that the
+  change does something security-relevant the description does not admit. Quote the line.
+- medium: a defect you can show from the diff that will produce wrong behaviour, data loss or a
+  false assurance in a realistic case you can name. Name the case: who does what, and what goes
+  wrong.
+- low: everything else worth one line, including a document that disagrees with itself where
+  the rule above makes it low.
+If you cannot quote the line that shows it, it is not high or critical. If you cannot name the
+realistic case, it is not medium.
+
 OUTPUT. Open with the Phase A ranking line. Label each surviving finding critical / high /
-medium / low, and reserve critical and high for security-class findings you could actually
-verify — inflated severity trains the reader to ignore the label. Do not comment on formatting,
+medium / low by the definitions above. Do not comment on formatting,
 import order, naming, or docstring style — deterministic formatters, linters, and type
 checkers are the right tool for those and are assumed to gate the repository; your attention
 belongs to the big picture of operations and security. If you
